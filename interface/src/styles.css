@@ -1,0 +1,169 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Identidade "Museu contemporâneo"
+ * - Mangue: fundo verde-escuro profundo, como uma sala expositiva à meia-luz.
+ * - Vitrine: único acento, o mesmo dourado (#FFD166) dos hotspots do visualizador 360°.
+ * - Archivo com eixo de largura: expandida nos títulos, normal no texto corrido.
+ */
+@theme inline {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-vitrine: var(--vitrine);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.25rem;
+
+  /* paleta-base */
+  --mangue: #0c1f1d;
+  --mangue-fundo: #081614;
+  --galeria: #12302c;
+  --moldura: #2a4a44;
+  --cal: #edefe8;
+  --nevoa: #9db4ae;
+  --vitrine: #ffd166;
+
+  --background: var(--mangue);
+  --foreground: var(--cal);
+  --card: var(--galeria);
+  --card-foreground: var(--cal);
+  --popover: var(--galeria);
+  --popover-foreground: var(--cal);
+  --primary: var(--vitrine);
+  --primary-foreground: var(--mangue);
+  --secondary: #1a3b36;
+  --secondary-foreground: var(--cal);
+  --muted: #163631;
+  --muted-foreground: var(--nevoa);
+  --accent: var(--vitrine);
+  --accent-foreground: var(--mangue);
+  --destructive: #e5675a;
+  --destructive-foreground: var(--mangue);
+  --border: var(--moldura);
+  --input: var(--moldura);
+  --ring: var(--vitrine);
+  --ink: var(--mangue-fundo);
+  --ink-foreground: var(--cal);
+  --shadow-card: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    background-color: var(--color-background);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h1 {
+    font-stretch: 125%;
+    font-weight: 760;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  ::selection {
+    background: var(--vitrine);
+    color: var(--mangue);
+  }
+  :focus-visible {
+    outline: 2px solid var(--vitrine);
+    outline-offset: 3px;
+  }
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Largura expandida para usos pontuais fora de h1–h3 (marca, números de ficha). */
+@utility font-wide {
+  font-stretch: 125%;
+}
+
+/* Ponto de visita: mesmo marcador dourado usado nos hotspots do panorama. */
+@utility hotspot-dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--vitrine);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--vitrine) 22%, transparent);
+  flex-shrink: 0;
+}
+
+/* Parede de galeria iluminada por um foco vindo de cima. */
+@utility parede-iluminada {
+  background-image: radial-gradient(
+    ellipse 70% 60% at 70% 0%,
+    color-mix(in oklab, var(--cal) 9%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* Único momento de movimento: a peça do hero "acende" ao carregar. */
+@keyframes acender {
+  from {
+    opacity: 0;
+    filter: brightness(0.35) saturate(0.6);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@utility animate-acender {
+  animation: acender 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-acender {
+    animation: none;
+  }
+}

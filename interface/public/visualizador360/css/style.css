@@ -1,0 +1,103 @@
+:root {
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    color: #edefe8;
+    background: #0c1f1d;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; }
+
+.site-header {
+    align-items: center;
+    background: #081614;
+    color: #edefe8;
+    border-bottom: 1px solid #2a4a44;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+.is-embedded .site-header { display: none; }
+.site-header h1, .site-header p, .location-summary h2, .location-summary p { margin: 0; }
+.site-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); font-stretch: 125%; letter-spacing: -.02em; }
+.site-header > div > p:last-child { color: #9db4ae; font-size: .9rem; margin-top: .2rem; }
+.eyebrow {
+    color: #ffd166;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-bottom: .3rem;
+}
+
+.button, .control-button, .icon-button, .location-option {
+    border: 0;
+    cursor: pointer;
+    min-height: 44px;
+}
+.button { border-radius: .25rem; font-weight: 600; padding: .65rem 1rem; }
+.button-outline { background: transparent; border: 1px solid #edefe84d; color: #edefe8; }
+.button-outline:hover { border-color: #edefe8; }
+
+#streetview-container {
+    background: #081614;
+    height: min(68vh, 720px);
+    min-height: 390px;
+    overflow: hidden;
+    position: relative;
+}
+.is-embedded #streetview-container { height: min(68vh, 720px); }
+a-scene { height: 100%; width: 100%; }
+
+.locations-panel {
+    background: #12302c;
+    border-top: 2px solid #ffd166;
+    box-shadow: 0 30px 60px -30px #000000b3;
+    color: #edefe8;
+    left: 1rem;
+    max-width: 340px;
+    padding: 1.25rem;
+    position: absolute;
+    transform: translateY(-130%);
+    transition: transform .25s ease;
+    width: calc(100% - 2rem);
+    z-index: 5;
+}
+.locations-panel.is-open { transform: translateY(0); }
+.panel-heading { align-items: flex-start; display: flex; justify-content: space-between; }
+.panel-heading h2 { font-size: 1.15rem; font-stretch: 112%; margin: 0 0 1rem; }
+.icon-button { background: transparent; color: #edefe8; font-size: 1.6rem; line-height: 1; padding: .1rem .4rem; }
+#locations-list { display: grid; gap: .5rem; }
+.location-option { background: #0c1f1d; border-left: 3px solid transparent; color: #edefe8; padding: .75rem; text-align: left; }
+.location-option:hover { background: #1a3b36; }
+.location-option.is-active { background: #1a3b36; border-left-color: #ffd166; font-weight: 700; }
+
+.experience-bar {
+    align-items: center;
+    background: #0c1f1d;
+    border-top: 1px solid #2a4a44;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+.location-summary { min-width: 0; }
+.location-summary h2 { color: #edefe8; font-size: clamp(1.2rem, 3vw, 1.65rem); font-stretch: 112%; letter-spacing: -.01em; }
+#location-period { color: #ffd166; font-size: .85rem; font-weight: 700; margin-top: .2rem; }
+#location-description { color: #9db4ae; font-size: .9rem; margin-top: .25rem; }
+#panorama-status { color: #e5675a; font-size: .8rem; margin-top: .35rem; }
+.navigation-controls { display: flex; flex-shrink: 0; gap: .45rem; }
+.control-button { background: transparent; border: 1px solid #edefe84d; border-radius: .25rem; color: #edefe8; font-weight: 600; padding: .55rem .7rem; }
+.control-button:disabled { cursor: not-allowed; opacity: .4; }
+.instructions { color: #9db4ae; background: #0c1f1d; margin: 0; font-size: .8rem; padding: .65rem 1rem; text-align: center; }
+.control-button:not(:disabled):hover { border-color: #edefe8; }
+button:focus-visible { outline: 2px solid #ffd166; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+    .site-header { padding: .85rem 1rem; }
+    #streetview-container { height: 62vh; min-height: 360px; }
+    .experience-bar { align-items: stretch; flex-direction: column; }
+    .navigation-controls { justify-content: space-between; }
+    .control-button { flex: 1; }
+    .control-label { font-size: .8rem; }
+}
